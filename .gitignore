@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ML artifacts are COMMITTED on purpose (~1.4 MB total). A fresh clone has to demo
+# correctly with no training step: without them the backend silently falls back to
+# the rule-based classifier and the predictive-maintenance panel reads
+# "unavailable" — a failure you would only discover on the backup laptop, on stage.
+# Regenerate with: python ml/train.py
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.local
+*.local
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Claude Code local project config
+.claude/
+CLAUDE.md
+filo-asset-sentinel-src.zip
+
+# Session handoff notes — local only
+HANDOFF.md
+
+# Meeting prep — local only, not submission material
+MTNG_NOTES.md
+
+# Agent skill specs — local tooling, not original submission material
+SKILLS/
+
+# Presentation and rehearsal material — local only, not submission code
+DEMO_SCRIPT.md
+docs/SUBMISSION.md
+docs/GAMMA_PROMPT.md
+docs/screenshots/
+source_docs/
+
+# Demo Day material — local only, not submission code
+DEMO_DAY.md
+docs/GAMMA_PROMPT_DEMODAY.md
+
+# Presentation script — local only
+PRESENTATION_SCRIPT.md
+docs/GAMMA_CHANGES.md
+DEMO_SCRIPT_FINAL.md

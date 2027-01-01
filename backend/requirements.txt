@@ -1,0 +1,32 @@
+# Install with:  pip install -r requirements.txt
+# Exact versions that were tested together are pinned in requirements.lock.txt
+# (Python 3.14, Windows). Regenerate the lock with: pip freeze > requirements.lock.txt
+
+# Core API
+fastapi>=0.141
+uvicorn[standard]>=0.52
+pydantic>=2.13
+pydantic-settings>=2.15
+python-dotenv>=1.0
+httpx>=0.28
+# starlette 1.6's TestClient prefers httpx2 and falls back to a deprecated httpx path
+# (StarletteDeprecationWarning) when it is missing. The suite leans on TestClient, so a
+# clean install from this file needs it too — it is already in requirements.lock.txt.
+httpx2>=2.12
+
+# AI agent layer (Resource & Tooling Guide §2 Pydantic AI / §3 Groq)
+pydantic-ai-slim[groq]>=2.36
+
+# ML inference (model trained by ../ml/train.py)
+scikit-learn>=1.9
+numpy>=2.5
+joblib>=1.5
+
+# Note: the generated `network-as-code` SDK is deliberately NOT a dependency. It is
+# built against a different sandbox host than the one our Application Key serves and
+# 404s on every call; app/nac/nokia.py talks to the verified CAMARA endpoints over
+# httpx instead. Three small POSTs, no extra surface to fail on stage.
+
+# Dev / test
+pytest>=9.0
+pytest-asyncio>=1.4
