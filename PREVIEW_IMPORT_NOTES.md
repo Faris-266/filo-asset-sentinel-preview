@@ -1,20 +1,20 @@
 # Preview import notes
 
-This repository is an isolated preview copy of the FILO Asset Sentinel source.
+This repository is an isolated preview copy of FILO Asset Sentinel.
 
-## Import status
+## Import and build status
 
 - Imported application source, tests, configuration, frontend source, documentation, small dataset files and branding assets.
-- Restored the compact serialized model files `ml/model.pkl` and `ml/forecast_model.pkl`.
-- Still not imported:
-  - `data/telemetry_history.csv` (large historical telemetry file)
-  - `ml/component_model.pkl` (large serialized component model)
+- The compact serialized diagnostic and forecast models are present.
+- The large component model and continuous telemetry history are not stored as Git blobs because they can be regenerated deterministically from the included source and dataset.
+- The preview CI and Docker build now generate `data/telemetry_history.csv` using `data/history_builder.py --seed 7`, then run `python ml/train.py` to regenerate all three model artifacts.
 
-The preview is **not yet a fully verified runnable deployment**. The backend CI currently fails at the trained-model availability assertion because required model assets are incomplete. The frontend typecheck and build passed in the latest completed workflow. Restore the two remaining files, then rerun backend CI. The original repository and production Render service were not modified.
+This keeps the generated synthetic data reproducible and avoids committing multi-megabyte generated artifacts. It also means the backend workflow and container build take longer. The synthetic nature of this data must be disclosed in the competition submission.
 
-## Next steps
+## Verification
 
-1. Restore the two remaining assets.
-2. Rerun the backend test suite and frontend checks.
-3. Implement the Huawei integration behind an opt-in configuration flag.
-4. Validate with a real Huawei Cloud endpoint before claiming native ModelArts/MindSpore integration.
+- Frontend typecheck/build passed in the latest completed run.
+- Backend CI is being re-run after adding deterministic data/model generation. Check the Actions tab for the latest result before treating the preview as verified.
+- A passing CI run is not evidence of real-world industrial accuracy or a live Huawei Cloud integration.
+
+The original repository and production Render service were not modified.
