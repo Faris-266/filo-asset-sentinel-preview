@@ -21,7 +21,8 @@ WORKDIR /app
 # whole ML story quietly switched off. Check the `ML` chip reads "trained" after any
 # rebuild.
 COPY backend/requirements.lock.txt backend/requirements.lock.txt
-RUN pip install --no-cache-dir -r backend/requirements.lock.txt
+RUN pip install --no-cache-dir -r backend/requirements.lock.txt \
+    && pip install --no-cache-dir pandas
 
 COPY backend/ backend/
 COPY ml/ ml/
