@@ -26,6 +26,11 @@ RUN pip install --no-cache-dir -r backend/requirements.lock.txt
 COPY backend/ backend/
 COPY ml/ ml/
 COPY data/ data/
+# Rebuild the deterministic synthetic telemetry and all three ML artifacts from source.
+# This keeps the preview image reproducible even when generated data / large pickle files
+# are intentionally not stored in Git.
+RUN python data/history_builder.py --out data/telemetry_history.csv --seed 7 \
+    && python ml/train.py
 COPY --from=ui /ui/dist frontend/dist
 
 ENV PYTHONUNBUFFERED=1 \
