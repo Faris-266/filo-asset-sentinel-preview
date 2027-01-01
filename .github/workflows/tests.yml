@@ -70,6 +70,11 @@ jobs:
       - name: Install pinned dependencies
         run: python -m pip install --disable-pip-version-check -r backend/requirements.lock.txt
 
+      - name: Generate deterministic synthetic history and train preview models
+        run: |
+          python data/history_builder.py --out data/telemetry_history.csv --seed 7
+          python ml/train.py
+
       # This step first, before the suite, for two reasons: it is the highest-value
       # check in the file, and it takes five seconds. A silent unpickle fallback is
       # the single most likely cause of a dead demo — the app serves happily, the
