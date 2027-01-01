@@ -415,3 +415,19 @@ machines on a NEOM site.
 ## Team FILO
 
 Faris Alshafei · Yazan Zarka · Yazan Abed · Omar Hawasheen
+
+
+---
+
+## Huawei ICT Competition 2026–2027 preparation
+
+This repository includes a separate working preparation pack for the Innovation Competition / AI Innovation Track:
+
+- [Competition preparation overview](competition/README.md)
+- [Technical proposal draft](competition/TECHNICAL_PROPOSAL.md)
+- [Huawei Cloud / AI integration plan](competition/HUAWEI_CLOUD_INTEGRATION_PLAN.md)
+- [Demo and pitch script](competition/DEMO_AND_PITCH.md)
+- [Evidence and reproducibility checklist](competition/EVIDENCE_AND_REPRODUCIBILITY.md)
+- [Team eligibility and IP checklist](competition/TEAM_AND_ELIGIBILITY.md)
+
+**Important:** the current product uses simulated equipment data and local ML components. A live Huawei Cloud / ModelArts / MindSpore integration is not yet verified. See the competition pack for the evidence required before making those claims.
