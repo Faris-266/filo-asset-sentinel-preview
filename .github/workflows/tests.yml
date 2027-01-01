@@ -70,6 +70,9 @@ jobs:
       - name: Install pinned dependencies
         run: python -m pip install --disable-pip-version-check -r backend/requirements.lock.txt
 
+      - name: Install data-generation dependency
+        run: python -m pip install --disable-pip-version-check pandas
+
       - name: Generate deterministic synthetic history and train preview models
         run: |
           python data/history_builder.py --out data/telemetry_history.csv --seed 7
