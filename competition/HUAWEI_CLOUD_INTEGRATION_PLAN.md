@@ -29,7 +29,7 @@ Do not assume all services are available in every region or account. Do not hard
 
 Use environment variables / secret manager entries, not committed credentials:
 
-- `FIL0_ML_PROVIDER=local|huawei` (use the spelling chosen by the implementation consistently).
+- `FILO_ML_PROVIDER=local|huawei` (use the spelling chosen by the implementation consistently).
 - `HUAWEI_INFERENCE_URL`: exact HTTPS endpoint from the team's Huawei service console.
 - `HUAWEI_AUTH_MODE`: authentication mechanism required by that endpoint.
 - `HUAWEI_TIMEOUT_SECONDS`: bounded request timeout.
